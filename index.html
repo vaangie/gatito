@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproductor de Música</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="player-container">
+    <!-- Dedicatoria -->
+    <h1 class="dedicatoria">🌸💕ꊰ𝚘𝓇 𝕞ⲩ 𝘣𝚘ⲩ💕🌸</h1>
+    <!-- Submensaje con el nombre -->
+    <h3 class="submensaje">Canciones que me recuerdan a nosotros mi querido Eli ≧▽≦.</h3>
+
+    <!-- Portada -->
+    <div class="cover">
+      <img id="cover" src="portada1.jpg" alt="Portada de la canción">
+    </div>
+
+    <!-- Nombre de la canción -->
+    <h2 id="title">Canción 1</h2>
+
+    <!-- Controles -->
+    <div class="controls">
+      <button onclick="prevSong()">⏮</button>
+      <button onclick="togglePlay()" id="playBtn">▶</button>
+      <button onclick="nextSong()">⏭</button>
+    </div>
+
+    <!-- Reproductor oculto -->
+    <audio id="audio"></audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const cover = document.getElementById("cover");
+    const title = document.getElementById("title");
+    const playBtn = document.getElementById("playBtn");
+
+    // Lista de canciones
+    const songs = [
+      { src: "music/Aria Bela - Online (Video Lyric Official) [F-S5O7PBVjs].mp3", portada: "img/portada1.jpg", titulo: "🎀 — Aria Bela - Online" },
+      { src: "music/Bad Bunny - BAILE INoLVIDABLE (Video Lyrics).mp3", portada: "img/portada2.jpg", titulo: "❣ — Bad Bunny - BAILE INoLVIDABLE" },
+      { src: "music/Conexión - Gian Carlini _ Video Lyric Oficial [jhF2KgRbIWs].mp3", portada: "img/portada3.jpg", titulo: "✨ — Conexión - Gian Carlini" },
+      { src: "music/Eres para Mí [gvjjheYHfO0].mp3", portada: "img/portada4.jpg", titulo: "💝 — Eres para Mí" },
+      { src: "music/Jósean Log - Beso (Lyric Video) [ntdwWKaGaPQ].mp3", portada: "img/portada5.jpg", titulo: "💓 — Jósean Log - Beso" },
+      { src: "music/Kikuo - 愛して愛して愛して [NTrm_idbhUk].mp3", portada: "img/portada6.jpg", titulo: "🌸 — Kikuo - 愛して愛して愛して" },
+      { src: "music/Maye - Tu [rrJtcaFyGuw].mp3", portada: "img/portada7.jpg", titulo: "🐈‍⬛ — Maye - Tu" },
+      { src: "music/Siesta Freestyle - Lewis OfMan feat. Alicia te quiero [SgEfGveiKp4].mp3", portada: "img/portada8.jpg", titulo: "🧁 — Siesta Freestyle - Lewis OfMan" },
+      { src: "music/Lee Hi - ONLY Official audio [1zQXPyo6WDw].mp3", portada: "img/portada9.jpg", titulo: "🌺 — Lee Hi - ONLY" }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+
+    // Cargar canción
+    function loadSong(index) {
+      audio.src = songs[index].src;
+      cover.src = songs[index].portada;
+      title.textContent = songs[index].titulo;
+    }
+
+    // Reproducir/Pausar
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        playBtn.textContent = "▶";
+      } else {
+        audio.play();
+        playBtn.textContent = "⏸";
+      }
+    }
+
+    // Cuando comienza/pausa
+    audio.addEventListener("play", () => isPlaying = true);
+    audio.addEventListener("pause", () => isPlaying = false);
+
+    // Canción siguiente
+    function nextSong() {
+      currentIndex = (currentIndex + 1) % songs.length;
+      loadSong(currentIndex);
+      audio.play();
+      playBtn.textContent = "⏸";
+    }
+
+    // Canción anterior
+    function prevSong() {
+      currentIndex = (currentIndex - 1 + songs.length) % songs.length;
+      loadSong(currentIndex);
+      audio.play();
+      playBtn.textContent = "⏸";
+    }
+
+    // Pasar a la siguiente automáticamente
+    audio.addEventListener("ended", nextSong);
+
+    // Iniciar con la primera canción
+    loadSong(currentIndex);
+  </script>
+</body>
+</html>
